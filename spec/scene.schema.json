@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Graphicalism Scene DSL v0.1 (draft)",
+  "type": "object",
+  "required": ["version", "style_kit", "objects"],
+  "properties": {
+    "version": { "type": "string" },
+    "style_kit": { "type": "string" },
+    "canvas": {
+      "type": "object",
+      "properties": { "w": { "type": "number" }, "h": { "type": "number" } }
+    },
+    "layout": {
+      "type": "object",
+      "properties": { "type": { "enum": ["row", "column", "grid", "free"] }, "gap": { "type": "number" } }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "enum": ["person", "prop", "callout", "text"] },
+          "pose": { "type": "string" },
+          "emotion": { "type": "string" },
+          "asset": { "type": "string" },
+          "holds": { "type": "string" },
+          "text": { "type": "string" },
+          "target": { "type": "string" }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "kind"],
+        "properties": { "from": { "type": "string" }, "to": { "type": "string" }, "kind": { "type": "string" } }
+      }
+    }
+  }
+}
